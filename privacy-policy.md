@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Effective date: November 30, 2026
+Effective date: December 1, 2026
 
 Published by: IG Studios
 Contact: contact@tankflora.net
@@ -13,8 +13,9 @@ language and describes what the app does.
 - **Nothing about your tanks, if you never sign in.** The app works fully on your device with no account. We
   do not receive your tanks, tests or photos. The app does share an anonymous app id with RevenueCat so it can
   tell whether you have a subscription (see "Purchases").
-- **If you sign in:** your email address (or the Apple or Google account identifier you sign in with) and,
-  while you have an active subscription, the data in the app described under "What we send and when".
+- **If you sign in:** your email address (or the Apple or Google account identifier you sign in with), your
+  subscription status (whether it is active, and its renewal or end date) and, while you have an active
+  subscription, the data in the app described under "What we send and when".
 - The app does not include analytics, crash reporting or advertising tools.
 
 ## What stays on your device
@@ -46,20 +47,22 @@ Your records are sent only when you are signed in and have an active subscriptio
   - Supabase: hosts the account service and database.
   - Brevo: delivers the sign-in emails sent by the account service.
   - Apple and Google: provide sign-in when you choose them, and handle payment for subscriptions.
-  - RevenueCat: tells the app whether your subscription is active (see "Purchases").
+  - RevenueCat: tells the app and our server whether your subscription is active (see "Purchases").
 - **Purchases.** Subscriptions are handled by the App Store and Google Play, and by RevenueCat, a purchase
   service that tells the app whether your subscription is active. RevenueCat receives an anonymous app id for
-  every user, signed in or not, and your account id once you sign in, together with your purchase status. We
-  do not see or store your payment details.
+  every user, signed in or not, and your account id once you sign in, together with your purchase status. Our
+  server receives that status from RevenueCat and keeps it with your account, so that only subscribers can
+  sync. We do not see or store your payment details.
 
 ## How long we keep it
 
 - Data on your device stays until you delete it or remove the app.
-- Your copy in our database stays while you have an account.
-- If your subscription ends, sync stops. Your copy in our database is kept for a limited period and then
-  deleted. If you subscribe again and sign in within that period, sync resumes.
-- Deleting your account removes your account and your synced records from our database straight away. Backups
-  held by our database provider may keep them for a limited time.
+- Your copy in our database stays while you have an account and an active subscription.
+- If your subscription ends, sync stops and your copy in our database is kept for 90 days, then deleted. Your
+  account and the data on your phone stay. If you subscribe again within 90 days, sync resumes with the copy.
+  After that, the app uploads the data on your phone again.
+- Deleting your account removes your account, your subscription status and your synced records from our
+  database straight away. Backups held by our database provider may keep them for a limited time.
 
 ## Your choices
 
