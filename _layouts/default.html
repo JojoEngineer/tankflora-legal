@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url != "/" %}{{ page.title }} - {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="icon" href="{{ '/assets/icon.png' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <img src="{{ '/assets/icon.png' | relative_url }}" alt="" width="36" height="36">
+      <span>Tankflora</span>
+    </a>
+    <nav>
+      <a href="{{ '/privacy-policy' | relative_url }}">Privacy</a>
+      <a href="{{ '/terms-of-service' | relative_url }}">Terms</a>
+    </nav>
+  </header>
+  <main class="sheet">
+    {{ content }}
+  </main>
+  <footer class="foot">
+    <p>&copy; IG Studios &middot; <a href="mailto:contact@tankflora.net">contact@tankflora.net</a></p>
+  </footer>
+</body>
+</html>

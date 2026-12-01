@@ -1,0 +1,11 @@
+title: Tankflora
+description: Tank records, simple and private.
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-titles-from-headings
+  - jekyll-relative-links
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
