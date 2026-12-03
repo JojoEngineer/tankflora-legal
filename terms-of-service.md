@@ -1,6 +1,6 @@
 # Terms Of Service
 
-Last updated: November 30, 2026
+Last updated: December 2, 2026
 
 IG Studios owns and operates the Tankflora mobile app and the pages that go with it (together, the
 "Services"). These Terms of Service ("Terms") are an agreement between you and IG Studios ("we", "us" or
@@ -29,9 +29,12 @@ subscription. Prices are shown in the app before you buy and can differ by count
   before the current period ends.
 - **Managing and canceling:** manage or cancel in your Apple ID or Google Play subscription settings. Deleting
   the app or your account in the app does not cancel the subscription.
-- **Refunds:** refunds are handled by Apple or Google under their own policies. We do not offer a refund
-  ourselves, except where the law requires it.
-- **Restoring:** you can restore a purchase on a new device from the paywall.
+- **No refunds:** all purchases are final. We do not give refunds, and we cannot issue them, because Apple or
+  Google takes the payment. Canceling stops future renewals but does not refund a period already paid for. If
+  you ask Apple or Google for a refund, their own policies apply and the decision is theirs, not ours. Nothing
+  in these Terms limits any right to a refund that the law of your country gives you and does not allow us to
+  remove.
+- **Restoring:** you can restore a purchase on a new device from the paywall or from Settings.
 - **If your subscription ends:** you keep the records stored on your own device. Syncing to our servers stops,
   and the copy on our servers is deleted after the period stated in the Privacy Policy. Features that need
   Pro, such as more than one tank, stop being available.
@@ -43,6 +46,11 @@ subscription is active.
 
 We send the messages you need to use your account, such as sign-in codes and security notices. We do not send
 marketing messages unless you agree to them, and any such message will have a way to opt out.
+
+If you are a Pro subscriber and turn on News And Updates in Settings, we may send push notifications to your
+phone about the app, such as news and updates. They are off until you turn them on, and you can turn them off
+at any time in Settings or in your phone's settings. The reminders you set up in the app are scheduled on your
+own phone and are not sent by us.
 
 ## 4. Privacy
 
@@ -88,9 +96,11 @@ maker, retailer or test kit brand. Brand names mentioned in the app belong to th
 
 ## 10. Third-party services
 
-The Services use third parties to run, for example Apple and Google for sign-in and purchases, Supabase to
-host accounts and synced data, RevenueCat for subscription status, and an email service for sign-in emails.
-Their own terms apply to how you use them. We may set limits on storage or use to keep the Services reliable.
+The Services use third parties to run, for example Apple and Google for sign-in, purchases and delivering
+push notifications (Apple's push service, and Google Firebase Cloud Messaging on Android), Supabase to host
+accounts and synced data, RevenueCat for subscription status, Expo to send push notifications, PostHog for
+usage statistics if you choose to share them, and an email service for sign-in emails. Their own terms apply
+to how you use them. We may set limits on storage or use to keep the Services reliable.
 
 ## 11. Aquarium information and disclaimers
 
