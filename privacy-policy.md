@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Effective date: December 2, 2026
+Effective date: December 5, 2026
 
 Published by: IG Studios
 Contact: contact@tankflora.net
@@ -18,17 +18,20 @@ the "data controller": we decide why and how your data is used. You can reach us
 - **Nothing about your tanks, if you never sign in.** The app works fully on your device with no account. We
   do not receive your tanks, tests or photos. The app does share an anonymous app id with RevenueCat so it can
   tell whether you have a subscription (see "Purchases"). The app also asks our server for the latest news
-  message and the minimum app version when it opens (see "News inside the app").
+  message and the minimum app version when it opens (see "News inside the app"), and asks Expo for app
+  updates (see "App updates").
 - **Usage statistics, only if you choose to share them.** See "Usage statistics (optional)".
 - **If you sign in:** your email address (or the Apple or Google account identifier you sign in with), your
   subscription status (whether it is active, and its renewal or end date) and, while you have an active
   subscription, the data in the app described under "What we send and when". We also keep:
   - an optional display name, if you set one in Account;
-  - the last time you opened the app, with the app version and the platform (iPhone or Android) it ran on;
+  - the last time you opened the app, with the app version and the platform (iPhone, iPad or Android) it ran
+    on;
   - the support requests you send (see "Support requests");
   - if you are a Pro subscriber and turn on News And Updates, the push token of each device you turned it on
     for (see "News and update notifications (Pro)").
 - The app does not include crash reporting or advertising tools.
+- We do not sell your personal information.
 
 ## Usage statistics (optional)
 
@@ -55,8 +58,8 @@ Signed-in Pro subscribers can turn on News And Updates in Settings. It is off un
 - **What is stored:** when it is on, the push token of your device, its platform and your account. A token is
   a code that lets a push service reach your device. We keep at most 10 devices per account.
 - **How messages are sent:** we write the messages and send them through Expo's push service. They are
-  delivered by Apple on iPhone and by Google Firebase Cloud Messaging on Android. A message may open a screen
-  of the app when you tap it.
+  delivered by Apple on iPhone and iPad and by Google Firebase Cloud Messaging on Android. A message may open
+  a screen of the app when you tap it.
 - **When the token is removed:** when you turn News And Updates off, the app removes the token at once. If
   your phone is offline at that moment, the app stops using the token at once and removes it from our servers
   the next time it is open while you are signed in and online. Until then, if you are still Pro, that phone
@@ -69,6 +72,21 @@ Signed-in Pro subscribers can turn on News And Updates in Settings. It is off un
   our servers at that moment. The token is deleted when Expo tells us during a send that the device no longer
   exists, or when you delete your account.
 - Reminders you set in the app stay local notifications on your phone.
+
+## App updates
+
+When the app starts, it asks Expo whether there is a newer version of the app's code, and downloads it if
+there is. Every installed app does this, with no account. The request carries:
+
+- a random identifier made by the app for this installation,
+- the platform (iPhone and iPad, or Android),
+- which build of the app you have, its release channel, and the identifiers of the update it is running, the
+  one it came with, the one it asks for and any that recently failed to start,
+- if the app stopped with an error while starting, a short description of that error (at most 1,024
+  characters), sent once with a later check.
+
+As with any internet request, Expo also receives your IP address. The request does not include your tanks,
+tests, photos, name or email address. The identifier is not linked to your account or to usage statistics.
 
 ## News inside the app
 
@@ -101,19 +119,21 @@ messages. We do not log each time staff view a user or a support request.
   notifications are separate and optional (see above).
 - Preferences (such as theme), your choice about usage statistics and which news message you last saw are kept
   in the app's local storage on your phone.
-- **Ratings:** the app may ask the App Store or Google Play to show its rating sheet, at most once a day and 3
-  times in all. The counts stay on your phone. A rating goes to the store, not to us.
+- **Ratings:** after you save something, the app may ask the App Store or Google Play to show its rating
+  sheet. It does so only once you have used the app for at least 7 days, at most 3 times in all and at least
+  30 days apart. The date you first used the app and the counts stay on your phone. A rating goes to the
+  store, not to us.
 - If you are signed out, none of your records is sent anywhere. Beyond the anonymous purchase id described
-  under "Purchases", the app only reads news and version information from our server, and sends usage
-  statistics if you chose to share them.
+  under "Purchases", the app only reads news and version information from our server, checks Expo for app
+  updates (see "App updates"), and sends usage statistics if you chose to share them.
 - A CSV export is created on your phone. It leaves your phone only if you choose to share it. A CSV import is
   read on your phone, and the imported records are synced like any other only when sync is on.
 
 ## What we send and when
 
 Your records are sent only when you are signed in and have an active subscription. Other data is sent in the
-cases described in this policy: the purchase id, news and version requests, usage statistics if you chose
-them, and the account details and push tokens listed above.
+cases described in this policy: the purchase id, news and version requests, the app update check, usage
+statistics if you chose them, and the account details and push tokens listed above.
 
 - **Your records.** The app copies these to our database: tanks (name, volume, water type), water tests and
   readings, maintenance events, reminders, tank parameters, parameter definitions, pinned card values, test
@@ -130,7 +150,7 @@ them, and the account details and push tokens listed above.
   - Apple and Google: provide sign-in when you choose them, and handle payment for subscriptions.
   - RevenueCat: tells the app and our server whether your subscription is active (see "Purchases").
   - PostHog: receives usage statistics, only if you choose to share them.
-  - Expo: delivers news and update notifications to Apple and Google.
+  - Expo: delivers app updates, and delivers news and update notifications to Apple and Google.
   - Apple Push Notification service and Google Firebase Cloud Messaging: deliver those notifications to your
     phone.
 - **Purchases.** Subscriptions are handled by the App Store and Google Play, and by RevenueCat, a purchase
@@ -148,14 +168,15 @@ them, and the account details and push tokens listed above.
   app is open, signed in and online (see "News and update notifications (Pro)").
 - **To provide the service you asked for:** your account and sign-in, sync of your records, purchases and
   subscription status (through Apple, Google and RevenueCat), and replies to your support requests.
-- **Our legitimate interest:** keeping the service secure and working (sign-in records, logs of staff actions
-  and limits on support requests) and supporting users (last-seen time, app version, platform and support
-  requests).
+- **Our legitimate interest:** keeping the service secure and working (sign-in records, logs of staff actions,
+  limits on support requests and the app update check) and supporting users (last-seen time, app version,
+  platform and support requests).
 
 ## Where your data is processed
 
 Our account database is hosted by Supabase in the United States. Some of the other providers listed above also
-process data outside your country, including in the United States. PostHog processes usage statistics in the
+process data outside your country, including in the United States. This includes the app update check,
+which every installed app sends to Expo. PostHog processes usage statistics in the
 United States.
 
 When your data goes to a provider in another country, the transfer relies on the standard contractual clauses
@@ -209,6 +230,15 @@ GDPR.
 - **Anything else:** write to contact@tankflora.net.
 
 Usage statistics cannot be matched to a person, so they cannot be accessed or deleted for one person.
+
+## California residents
+
+- We do not sell your personal information.
+- We do not respond to browser "Do Not Track" signals. Usage statistics stay off unless you choose to share
+  them.
+- We do not let other companies use the app to track you across other apps or websites for advertising.
+- To see, correct or delete your data, see "Your choices" and "Your rights" above, or write to
+  contact@tankflora.net.
 
 ## Complaints
 
