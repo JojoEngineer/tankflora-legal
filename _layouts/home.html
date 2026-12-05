@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% capture meta_title %}Tankflora: Aquarium Tracker For Water Tests &amp; Reminders{% endcapture %}
+  {% capture meta_description %}Tankflora is an aquarium tracker for iPhone and iPad{% if site.show_google_play %}, and for Android phones and tablets{% endif %}. Log water tests and maintenance, see changes and set reminders.{% endcapture %}
+  <title>{{ meta_title }}</title>
+  <meta name="description" content="{{ meta_description }}">
+  <meta name="apple-itunes-app" content="app-id=6836651618">
+  {% include social-meta.html %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Tankflora",
+    "operatingSystem": "iOS{% if site.show_google_play %}, Android{% endif %}",
+    "applicationCategory": "LifestyleApplication",
+    "description": {{ meta_description | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }},
+    "image": {{ '/assets/share.png' | absolute_url | jsonify }},
+    "publisher": { "@type": "Organization", "name": "IG Studios" },
+    "installUrl": [
+      "https://apps.apple.com/app/id6836651618"{% if site.show_google_play %},
+      "https://play.google.com/store/apps/details?id=com.ig.tankflora"{% endif %}
+    ]
+  }
+  </script>
+  <link rel="icon" href="{{ '/assets/icon.png' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}">
+</head>
+<body class="home">
+  <header class="top">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <img src="{{ '/assets/icon.png' | relative_url }}" alt="" width="36" height="36">
+      <span>Tankflora</span>
+    </a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#pro">Pro</a>
+      <a href="{{ '/privacy-policy.html' | relative_url }}">Privacy</a>
+      <a href="{{ '/terms-of-service.html' | relative_url }}">Terms</a>
+    </nav>
+  </header>
+  <main>
+    {{ content }}
+  </main>
+  <footer class="foot">
+    <p class="links">
+      <a href="{{ '/privacy-policy.html' | relative_url }}">Privacy Policy</a>
+      <a href="{{ '/terms-of-service.html' | relative_url }}">Terms Of Service</a>
+      <a href="{{ '/delete-account.html' | relative_url }}">Delete Your Account</a>
+    </p>
+    <p>&copy; IG Studios &middot; <a href="mailto:contact@tankflora.net">contact@tankflora.net</a></p>
+  </footer>
+  <script src="{{ '/assets/home.js' | relative_url }}" defer></script>
+</body>
+</html>

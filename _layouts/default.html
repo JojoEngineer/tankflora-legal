@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.url != "/" %}{{ page.title }} - {% endif %}{{ site.title }}</title>
-  <meta name="description" content="{{ site.description }}">
+  {% capture meta_title %}{% if page.url != "/" %}{{ page.title }} - {% endif %}{{ site.title }}{% endcapture %}
+  {% capture meta_description %}{{ page.description | default: site.description }}{% endcapture %}
+  <title>{{ meta_title }}</title>
+  <meta name="description" content="{{ meta_description }}">
+  {% include social-meta.html %}
   <link rel="icon" href="{{ '/assets/icon.png' | relative_url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

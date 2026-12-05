@@ -1,0 +1,283 @@
+/* Marketing home page. Loaded after style.css, which holds the palette, header, nav and footer base.
+   Every rule here is only used by _layouts/home.html. */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.home .top, .home main, .home .foot { max-width: 1040px; margin-left: auto; margin-right: auto; }
+.home .top { flex-wrap: wrap; }
+.home main { padding: 0 16px; }
+.home nav { flex-wrap: wrap; }
+.home section { margin: 104px 0; scroll-margin-top: 16px; }
+.home h1 {
+  font-size: clamp(34px, 5vw, 54px); line-height: 1.12; letter-spacing: -0.03em;
+  margin: 0 0 20px; text-wrap: balance;
+}
+.home h2 {
+  font-size: clamp(27px, 4vw, 38px); line-height: 1.2; letter-spacing: -0.02em;
+  margin: 0 0 40px; padding: 0; border: 0; text-align: center; text-wrap: balance;
+}
+.home h1 em, .home h2 em { font-style: normal; color: var(--accent-ink); }
+.home h3 { font: 700 19px/1.3 "Space Mono", ui-monospace, monospace; margin: 0 0 8px; }
+.home p { margin: 0 0 12px; }
+.card, .loop li, .data li {
+  background: var(--card); border: 2px solid var(--ink); border-radius: 12px;
+  box-shadow: 5px 5px 0 var(--shadow);
+}
+.hero, .feature { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; }
+.home .hero { margin-top: 40px; }
+.hero .words > p { color: var(--text-2); font-size: 18px; max-width: 44ch; }
+.hero .words > .adfree {
+  display: inline-block; margin: 8px 0 0; padding: 2px 12px; border: 2px solid var(--accent-ink);
+  border-radius: 8px; color: var(--accent-ink); font: 700 14px/1.9 "Space Mono", ui-monospace, monospace;
+}
+.feature { margin-bottom: 88px; }
+.shot { margin: 0; justify-self: center; width: 100%; max-width: 300px; }
+.shot img {
+  display: block; width: 100%; height: auto;
+  border: 2px solid var(--ink); border-radius: 24px; box-shadow: 6px 6px 0 var(--shadow);
+}
+figcaption { margin-top: 14px; color: var(--text-2); font-size: 14px; text-align: center; }
+@media (min-width: 720px) {
+  .hero, .feature { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature:nth-of-type(even) .words { order: 2; }
+}
+@media (min-width: 960px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 528px); }
+}
+
+/* Both badges show 44px of visible artwork. The Play PNG (646x250) has transparent padding around a
+   564x168 badge, so it is drawn at 44 * 250 / 168 and its padding is pulled back with a negative margin. */
+.stores { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 24px; }
+.stores a { display: block; line-height: 0; border-radius: 7px; }
+.stores a:hover { transform: translateY(-3px); }
+.stores a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 7px; }
+.stores img { display: block; }
+.stores img.apple { height: 44px; width: auto; }
+.stores img.play { height: 65.5px; width: auto; margin: -10.75px; }
+@media (prefers-reduced-motion: no-preference) {
+  .stores a { transition: transform 0.18s ease-out; }
+}
+
+.loop, .data { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; }
+.loop { counter-reset: step; }
+.loop li, .data li { margin: 0; padding: 20px; }
+.loop li::before {
+  counter-increment: step; content: counter(step);
+  display: inline-block; width: 36px; height: 36px; margin-bottom: 12px;
+  background: var(--accent); color: #0B1F2A; border: 2px solid var(--ink); border-radius: 8px;
+  font: 700 18px/32px "Space Mono", ui-monospace, monospace; text-align: center;
+}
+@media (min-width: 720px) {
+  .loop { grid-template-columns: repeat(3, 1fr); }
+  .data { grid-template-columns: repeat(2, 1fr); }
+}
+.tag {
+  display: inline-block; padding: 0 8px; border: 2px solid var(--accent-ink); border-radius: 4px;
+  color: var(--accent-ink); font: 700 13px/1.6 "Space Mono", ui-monospace, monospace;
+}
+.home .note { margin: 20px auto 0; color: var(--text-2); font-size: 15px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.4; }
+.card table th, .card table td { padding: 12px 8px; border-top: 1px solid var(--border); text-align: center; }
+.card table thead th { border-top: 0; font-family: "Space Mono", ui-monospace, monospace; }
+.card table th:first-child { text-align: left; padding-left: 16px; }
+.card table th:first-child, .card table tbody th { font-weight: 700; }
+.card table td { width: 22%; }
+.sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.card { position: relative; }
+
+.home .closing { padding: 56px 20px; text-align: center; }
+.closing h2 { margin-bottom: 16px; }
+.home .closing p { margin-left: auto; margin-right: auto; text-wrap: balance; }
+.closing .stores { justify-content: center; }
+.home .foot { padding-top: 8px; text-align: center; }
+.home .foot p { margin-left: auto; margin-right: auto; }
+.home .foot .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; }
+
+/* Scroll reveals. Only assets/home.js adds these classes, so without it everything is simply visible. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(20px); }
+  .reveal.shown { opacity: 1; transform: none; transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+}
+
+/* Hero tank (_includes/hero-tank.html). Everything is prefixed ht- so none of it reaches the rest of the page.
+   The stage is drawn at 480x620 and scaled as one piece; 528x640 is its size with the shadows and the graph
+   card that stick out. The base styles are the finished still picture; movement is added further down, only
+   when the visitor has not asked for reduced motion. */
+.ht { --water: #bfe3dd; --floor: rgba(11, 31, 42, 0.38); --floor-mid: rgba(11, 31, 42, 0.16);
+  margin: 0 auto; width: 100%; max-width: 528px; min-width: 0; }
+@media (prefers-color-scheme: dark) {
+  .ht { --water: #123c43; --floor: rgba(0, 0, 0, 0.7); --floor-mid: rgba(0, 0, 0, 0.3); }
+}
+.ht-fit { container-type: inline-size; }
+.ht-view {
+  --s: 0.54; /* Fixed size that fits a 320px screen, for browsers without the computed one below. */
+  position: relative; margin: 0 auto; width: calc(528px * var(--s)); height: calc(640px * var(--s));
+}
+.ht-frame { position: absolute; inset: 0; }
+@supports (width: calc(1cqw * tan(atan2(1px, 2px)))) {
+  /* tan(atan2(a, b)) is a / b without units. */
+  .ht-view { --s: min(1, tan(atan2(100cqw, 528px))); }
+}
+.ht-stage {
+  position: absolute; top: 0; left: calc(20px * var(--s)); width: 480px; height: 620px;
+  transform: scale(var(--s)); transform-origin: 0 0; line-height: 1.6; text-align: left; pointer-events: none;
+}
+.ht-stage::after {
+  content: ""; position: absolute; left: -4%; right: -6%; bottom: -6px; height: 48px; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--floor), var(--floor-mid) 60%, transparent); z-index: 0;
+}
+.ht-mono, .ht-note b, .ht-chart small { font-family: "Space Mono", ui-monospace, monospace; line-height: 1.15; }
+.ht-tank {
+  position: absolute; inset: 46px 0 24px; border: 3px solid var(--ink); border-radius: 14px;
+  box-shadow: 10px 10px 0 var(--shadow); overflow: hidden; background: var(--card); z-index: 1;
+}
+.ht-tank::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; background: var(--ink); z-index: 3;
+}
+.ht-water { position: absolute; left: 0; right: 0; bottom: 0; height: 91%; background: var(--water); }
+.ht-wave { position: absolute; top: -17px; left: 0; width: 200%; height: 18px; display: block; fill: var(--water); }
+.ht-sand {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: #C9B68E;
+  border-top: 2px solid var(--ink); z-index: 1;
+}
+.ht-plant { position: absolute; bottom: 26px; width: 60px; transform-origin: bottom; z-index: 1; }
+.ht-bub {
+  position: absolute; bottom: 34px; width: 10px; height: 10px; border: 2px solid var(--accent);
+  border-radius: 50%; opacity: 0;
+}
+.ht-phone {
+  position: absolute; right: 18px; top: 124px; width: 214px; border: 2px solid var(--ink); border-radius: 30px;
+  box-shadow: 8px 8px 0 var(--shadow); overflow: hidden; background: var(--card); z-index: 2;
+}
+.ht-phone > img { display: block; width: 100%; height: auto; }
+.ht-note, .ht-sheet, .ht-chart {
+  background: var(--card); border: 2px solid var(--ink); border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+.ht-note {
+  position: absolute; left: 4px; right: 4px; top: 10px; padding: 10px 12px; display: flex; gap: 10px;
+  align-items: center; font-size: 12px; line-height: 1.3; z-index: 4; transform: translateY(-140%); opacity: 0;
+}
+.ht-note img { width: 28px; height: 28px; border-radius: 8px; }
+.ht-note b { display: block; }
+.ht-tap {
+  position: absolute; width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--accent);
+  left: 55%; top: 20px; opacity: 0; z-index: 5;
+}
+.ht-sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 10px; border-radius: 18px 18px 0 0;
+  font-size: 12px; transform: translateY(105%); z-index: 3;
+}
+.ht-row { display: flex; justify-content: space-between; border-bottom: 1px solid var(--accent); padding: 5px 0; }
+.ht-row span:last-child { font: 700 14px "Space Mono", ui-monospace, monospace; opacity: 0; }
+.ht-save {
+  margin-top: 10px; text-align: center; background: var(--accent); color: #0B1F2A;
+  border: 2px solid var(--ink); border-radius: 8px; font: 700 14px/2 "Space Mono", ui-monospace, monospace;
+}
+.ht-school {
+  position: absolute; inset: 46px 3px 27px; overflow: hidden; z-index: 3; pointer-events: none;
+  border-radius: 12px;
+}
+.ht-fish { position: absolute; margin-top: -46px; z-index: 3; }
+.ht-fish svg { display: block; width: 100%; overflow: visible; }
+/* In the still picture the corydoras sits clear of the graph card; the swim animation replaces this. */
+.ht-cory { transform: translateX(230px); }
+.ht-tail { transform-box: fill-box; transform-origin: right center; }
+.ht-chart { position: absolute; left: -18px; bottom: -14px; width: 230px; padding: 10px 12px; z-index: 5; }
+.ht-chart small { font-size: 12px; font-weight: 700; }
+.ht-line {
+  fill: none; stroke: var(--accent); stroke-width: 4; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 0;
+}
+rect.ht-dot {
+  fill: var(--card); stroke: var(--ink); stroke-width: 2; transform-box: fill-box; transform-origin: center;
+}
+rect.ht-new { fill: var(--accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ht-water { animation: ht-fill 2s cubic-bezier(0.25, 1.2, 0.4, 1) both; }
+  .ht-wave { animation: ht-slide 7s linear infinite; }
+  .ht-plant { animation: ht-sway 5s ease-in-out infinite alternate; }
+  .ht-bub { animation: ht-rise-bubble 5s ease-in infinite; }
+  .ht-fish { animation: ht-swim var(--dur) ease-in-out var(--d) infinite; }
+  .ht-face { animation: ht-face var(--dur) linear var(--d) infinite; }
+  .ht-fish[style*="--dx:-"] .ht-face { animation-name: ht-face-left; }
+  .ht-bob { animation: ht-bob 3.4s ease-in-out infinite alternate; }
+  .ht-tail { animation: ht-wag 0.8s ease-in-out infinite alternate; }
+  .ht-phone { animation: ht-rise 0.8s 0.5s both; }
+  .ht-note { animation: ht-note 7s 2.3s forwards; }
+  .ht-tap { animation: ht-tap 0.6s 3.7s; }
+  .ht-sheet { animation: ht-sheet 3.2s 4.3s both; }
+  .ht-row span:last-child { animation: ht-pop 0.3s forwards; }
+  .ht-row:nth-of-type(1) span:last-child { animation-delay: 4.9s; }
+  .ht-row:nth-of-type(2) span:last-child { animation-delay: 5.3s; }
+  .ht-row:nth-of-type(3) span:last-child { animation-delay: 5.7s; }
+  .ht-save { animation: ht-press 0.3s 6.5s; }
+  .ht-chart {
+    opacity: 0; transform: translateY(20px);
+    animation: ht-up 0.5s 7.4s forwards, ht-gone 0.5s 12.9s forwards;
+  }
+  .ht-seg { animation: ht-draw 0.5s 7.9s both; }
+  .ht-new { animation: ht-pop 0.45s 8.3s both; }
+}
+/* Pause button. A checkbox, so it works with scripts off: checking it sets --ht-play, which every looping
+   movement reads (it is inherited, so it reaches the <use> copies too). The reminder sequence does not.
+   Its button sits in the tank's top right corner. It follows the stage's position but is not scaled with it,
+   so it stays a 44px target. The invisible checkbox is at the top of the visual, so focusing it scrolls there. */
+.ht-pause-input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.ht-pause {
+  position: absolute; left: calc(500px * var(--s) - 47px); top: calc(46px * var(--s) + 1px); z-index: 1;
+  display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; cursor: pointer;
+}
+.ht-pause-face {
+  display: flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+  background: var(--card); border: 2px solid var(--ink); border-radius: 8px; box-shadow: 2px 2px 0 var(--shadow);
+  fill: var(--text);
+}
+.ht-pause-input:focus-visible ~ .ht-fit .ht-pause-face { outline: 3px solid var(--focus); outline-offset: 2px; }
+.ht-pause-input:checked ~ .ht-fit { --ht-play: paused; }
+.ht-when-paused, .ht-pause-input:checked ~ .ht-fit .ht-when-running { display: none; }
+.ht-pause-input:checked ~ .ht-fit .ht-when-paused { display: block; }
+/* After the animation shorthands above, which would otherwise reset the play state. */
+.ht-wave, .ht-plant, .ht-bub, .ht-fish, .ht-face, .ht-bob, .ht-tail {
+  animation-play-state: var(--ht-play, running);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ht-pause-input, .ht-pause { display: none; }
+}
+
+@keyframes ht-fill { from { height: 0; } to { height: 91%; } }
+@keyframes ht-slide { to { transform: translateX(-50%); } }
+@keyframes ht-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes ht-rise-bubble {
+  0% { transform: none; opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-420px); opacity: 0; }
+}
+@keyframes ht-swim { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(var(--dx)); } }
+@keyframes ht-face { 0%, 46% { transform: scaleX(1); } 50%, 96% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
+@keyframes ht-face-left {
+  0%, 46% { transform: scaleX(-1); } 50%, 96% { transform: scaleX(1); } 100% { transform: scaleX(-1); }
+}
+@keyframes ht-bob { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
+@keyframes ht-wag { from { transform: scaleX(1) skewY(-4deg); } to { transform: scaleX(0.86) skewY(4deg); } }
+@keyframes ht-rise { from { transform: translateY(40px); opacity: 0; } }
+@keyframes ht-note {
+  0% { transform: translateY(-140%); opacity: 0; } 9% { transform: translateY(8%); opacity: 1; }
+  13%, 27% { transform: none; opacity: 1; } 33%, 100% { transform: translateY(-140%); opacity: 0; }
+}
+@keyframes ht-tap {
+  0% { opacity: 0; transform: scale(1.4); } 40% { opacity: 1; transform: scale(0.8); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+@keyframes ht-sheet {
+  0% { transform: translateY(105%); } 14%, 82% { transform: none; } 100% { transform: translateY(105%); }
+}
+@keyframes ht-pop {
+  0% { opacity: 0; transform: scale(2); } 70% { transform: scale(0.85); } 100% { opacity: 1; transform: none; }
+}
+@keyframes ht-press { 50% { transform: scale(0.94); } }
+@keyframes ht-up { to { transform: none; opacity: 1; } }
+@keyframes ht-gone { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(20px); } }
+@keyframes ht-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

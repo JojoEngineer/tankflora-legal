@@ -1,0 +1,120 @@
+---
+layout: home
+---
+<section class="hero">
+  <div class="words">
+    <h1>Keep Track Of <em>Your Aquarium</em></h1>
+    <p>Tankflora is an aquarium tracker for iPhone and iPad{% if site.show_google_play %}, and for Android phones and tablets{% endif %}. Log water tests and maintenance, see how readings change and get reminded when something is due.</p>
+    <p class="adfree">100% Ad-Free</p>
+    {% include store-buttons.html %}
+  </div>
+  {% include hero-tank.html %}
+</section>
+
+<section aria-labelledby="loop">
+  <h2 id="loop">The <em>Care Loop</em></h2>
+  <ol class="loop">
+    <li><h3>Log It</h3><p>Record water tests, water changes and other maintenance, even with no connection.</p></li>
+    <li><h3>See What Changed</h3><p>Each reading sits next to the ones before it, with its change and a graph.</p></li>
+    <li><h3>Stay On Schedule</h3><p>Set reminders for water tests and water changes, so the next one is not forgotten.</p></li>
+  </ol>
+</section>
+
+<section id="features" aria-labelledby="features-title">
+  <h2 id="features-title"><em>Features</em></h2>
+  <article class="feature">
+    <div class="words">
+      <h3>Your Tanks At A Glance</h3>
+      <p>Each tank card shows its latest readings, when you last tested and what is due next. Add a photo and the water type, freshwater or saltwater.</p>
+      <p><span class="tag">Pro</span> More than one tank, and the unusual changes check on each card.</p>
+    </div>
+    <figure class="shot">
+      <img src="{{ '/assets/1-tanks.jpg' | relative_url }}" alt="The Tanks screen, showing a tank with its photo, latest readings, a pH trend line and the next reminder." width="660" height="1434" loading="lazy">
+    </figure>
+  </article>
+  <article class="feature">
+    <div class="words">
+      <h3>One Tank, One Overview</h3>
+      <p>See pH, ammonia, nitrite, nitrate and temperature side by side, each with its change and a small trend line. Add your own parameters too.</p>
+      <p><span class="tag">Pro</span> Patterns Around Events compares a tank's readings before and after events such as water changes. It does not say why anything changed.</p>
+    </div>
+    <figure class="shot">
+      <img src="{{ '/assets/2-overview.jpg' | relative_url }}" alt="A tank overview with the Patterns Around Events card above a grid of parameter readings and trend lines." width="660" height="1434" loading="lazy">
+      <figcaption>Patterns Around Events is part of Pro.</figcaption>
+    </figure>
+  </article>
+  <article class="feature">
+    <div class="words">
+      <h3>Graphs For Every Parameter</h3>
+      <p>Follow a reading over time and set your own range for it.</p>
+      <p><span class="tag">Pro</span> Event markers show water changes and filter cleanings on the graph, and combined charts put several parameters together.</p>
+    </div>
+    <figure class="shot">
+      <img src="{{ '/assets/3-graph.jpg' | relative_url }}" alt="A pH graph over about two months with markers for water changes and filter cleanings." width="660" height="1434" loading="lazy">
+      <figcaption>Event markers are part of Pro.</figcaption>
+    </figure>
+  </article>
+  <article class="feature">
+    <div class="words">
+      <h3>A Timeline Of Activity</h3>
+      <p>Water tests and maintenance sit in one dated list. Filter it to tests or maintenance.</p>
+      <p><span class="tag">Pro</span> Readings around an event, opened with Show Readings.</p>
+    </div>
+    <figure class="shot">
+      <img src="{{ '/assets/4-activity.jpg' | relative_url }}" alt="The Activity tab listing a water test and a water change by date." width="660" height="1434" loading="lazy">
+      <figcaption>Show Readings is part of Pro.</figcaption>
+    </figure>
+  </article>
+  <article class="feature">
+    <div class="words">
+      <h3>Reminders On Your Schedule</h3>
+      <p>Choose how often and at what time to be reminded to test or change water. Reminders are notifications scheduled on your device.</p>
+      <p>Equipment can have service schedules too: two per tank on Free, more with <span class="tag">Pro</span>.</p>
+    </div>
+    <figure class="shot">
+      <img src="{{ '/assets/5-setup.jpg' | relative_url }}" alt="The Setup tab with tank photo buttons and reminders for water changes and water tests." width="660" height="1434" loading="lazy">
+    </figure>
+  </article>
+</section>
+
+<section aria-labelledby="data">
+  <h2 id="data">Your <em>Data</em></h2>
+  <ul class="data">
+    <li><h3>No Account Needed</h3><p>Start logging without signing up.</p></li>
+    <li><h3>Works Offline</h3><p>Your records are stored on your device, and logging needs no network.</p></li>
+    <li><h3>Photos Stay On Your Device</h3><p>Tank photos are never uploaded or synced.</p></li>
+    <li><h3>Analytics Are Opt-In</h3><p>Usage statistics are off unless you choose to share them.</p></li>
+  </ul>
+  <p class="note">If you are signed out, none of your records is sent anywhere. The app still goes online for things such as purchases, news and app updates. When you are signed in with Pro, your records sync to our database; photos do not. The <a href="{{ '/privacy-policy.html' | relative_url }}">Privacy Policy</a> has the details.</p>
+</section>
+
+<section id="pro" aria-labelledby="pro-title">
+  <h2 id="pro-title">Free And <em>Tankflora Pro</em></h2>
+  <div class="card">
+    <table>
+      <caption class="sr">What Each Plan Includes</caption>
+      <thead>
+        <tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Track Your Tanks</th><td>One Tank</td><td>More Than One Tank</td></tr>
+        <tr><th scope="row">Log Your Readings</th><td><span aria-hidden="true">&#10003;</span><span class="sr">Included</span></td><td><span aria-hidden="true">&#10003;</span><span class="sr">Included</span></td></tr>
+        <tr><th scope="row">Add Custom Parameter Types</th><td>Two</td><td>More Than Two</td></tr>
+        <tr><th scope="row">See Your Graphs</th><td><span aria-hidden="true">&#10003;</span><span class="sr">Included</span></td><td><span aria-hidden="true">&#10003;</span><span class="sr">Included</span></td></tr>
+        <tr><th scope="row">See Combined Charts And Event Markers</th><td><span aria-hidden="true">&ndash;</span><span class="sr">Not included</span></td><td><span aria-hidden="true">&#10003;</span><span class="sr">Included</span></td></tr>
+        <tr><th scope="row">Set Reminders</th><td><span aria-hidden="true">&#10003;</span><span class="sr">Included</span></td><td><span aria-hidden="true">&#10003;</span><span class="sr">Included</span></td></tr>
+        <tr><th scope="row">Set Equipment Schedules Per Tank</th><td>Two</td><td>More Than Two</td></tr>
+        <tr><th scope="row">Export And Import Data</th><td><span aria-hidden="true">&#10003;</span><span class="sr">Included</span></td><td><span aria-hidden="true">&#10003;</span><span class="sr">Included</span></td></tr>
+        <tr><th scope="row">See Insights And Trends</th><td><span aria-hidden="true">&ndash;</span><span class="sr">Not included</span></td><td><span aria-hidden="true">&#10003;</span><span class="sr">Included</span></td></tr>
+        <tr><th scope="row">Sync Across Your Devices</th><td><span aria-hidden="true">&ndash;</span><span class="sr">Not included</span></td><td><span aria-hidden="true">&#10003;</span><span class="sr">Included</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Tankflora Pro is a subscription bought in the app. Sync needs you to sign in, and does not include photos.</p>
+</section>
+
+<section class="closing card" aria-labelledby="get">
+  <h2 id="get">Start Your <em>Tank Log</em></h2>
+  <p>Free to start. Log water tests, see graphs and set reminders.</p>
+    {% include store-buttons.html %}
+</section>

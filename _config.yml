@@ -1,10 +1,36 @@
 title: Tankflora
 description: Tank records, simple and private.
+url: https://tankflora.net
+baseurl: ""
+exclude:
+  - README.md
 plugins:
   - jekyll-optional-front-matter
   - jekyll-titles-from-headings
+  - jekyll-sitemap
 defaults:
   - scope:
       path: ""
     values:
       layout: default
+  # Descriptions for the legal pages live here, because those files are copied without front matter.
+  - scope:
+      path: privacy-policy.md
+    values:
+      description: >-
+        How the Tankflora app handles your information: what stays on your device, what is sent and the
+        choices you have.
+  - scope:
+      path: terms-of-service.md
+    values:
+      description: >-
+        The agreement between you and IG Studios for using the Tankflora app and its pages, including Tankflora
+        Pro subscriptions.
+  - scope:
+      path: delete-account.md
+    values:
+      description: >-
+        How to delete your Tankflora account in the app or by email, what is deleted straight away and what is
+        kept.
+# Android releases with iOS. Publish the site only once both store listings are live (see README.md).
+show_google_play: true
