@@ -1,4 +1,4 @@
-# Terms Of Service 
+# Terms Of Service
 
 Last updated: December 2, 2026
 
